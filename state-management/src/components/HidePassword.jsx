@@ -25,5 +25,5 @@ const HidePassword = () => {
     </div>
   );
 };
-
+ 
 export default HidePassword;

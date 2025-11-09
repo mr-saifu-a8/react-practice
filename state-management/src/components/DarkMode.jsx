@@ -1,17 +1,21 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const DarkMode = () => {
-  const [dark, setDark] = useState(false);
+  const [Dark, setDark] = useState(() => {
+    const saved = localStorage.getItem("theme")
+    return saved === "dark"
+})
 
-  function handleDark () {
+  useEffect(() => {
+    localStorage.setItem("theme", Dark ? "dark" : "light")
+  }, [Dark])
+  function handleDark() {
     setDark(prev => !prev)
-  };
+  }
   return (
-    <div
-      className={dark ? `w-full h-screen bg-black` : `w-full h-screen bg-white`}
-    >
-      <button onClick={handleDark} className="p-4 bg-amber-300">
-        click
+    <div className={`w-full h-screen flex transition-all duration-500 items-center justify-center ${Dark ? "bg-black" : "bg-white"}`}>
+      <button onClick={handleDark} className="p-4 font-bold text-xl rounded-sm bg-amber-300">
+        {Dark ? "Dark" : "Light"}
       </button>
     </div>
   );
